@@ -209,9 +209,9 @@ Confirm: `Feature branch <branch-name> created with implementation plan committe
 
 After implementation completes, the `@sdlc` orchestrator continues through:
 
-- Phase 6: Implementation
-- Phase 7: Code Review (`@code-review`); findings loop to `@sdlc-review-fix`, then re-review
-- Phase 8: PR Creation (`/create-pr` prompt)
+- Phase 5: Implementation
+- Phase 6: Code Review (`@code-review`); findings loop to `@sdlc-review-fix`, then re-review
+- Phase 7: PR Creation (`@pr-creation`)
 
 **Do not skip phases 6–8.**
 

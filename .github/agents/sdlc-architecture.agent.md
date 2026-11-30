@@ -5,16 +5,12 @@ description: >
   its `problem_spec.md`.Invoke as `@sdlc-architecture STEP-123` or via handoff
   from `@sdlc`.Analyze codebase, patterns, and constraints to design
   comprehensive test architecture. Zero implementation code. Handoff to
-  `@sdlc-designreview` for critical review.
+  `Design Review Critic` for critical review.
 tools:
-  - search/codebase
   - search
   - edit
+  - read
 user-invocable: true
-handoffs:
-  - agent: sdlc-designreview
-    label: Design Review
-    prompt: "Conduct 6-dimension critical review of architecture"
 ---
 
 # SDLC Technical Architecture Agent
@@ -44,7 +40,7 @@ Single file: `docs/artifacts/<TICKET>/design_spec.md`
 - Overwrite existing; never create `design_spec_v2.md`
 - All required sections below
 - Zero implementation code
-- Handoff metadata to `@sdlc-designreview`
+- Handoff metadata to `Design Review Critic`
 
 ---
 
@@ -281,9 +277,9 @@ tests/
 - ✓ Test strategy defined
 - ✓ Blocked requirements flagged
 
-**Handoff to `@sdlc-designreview`:**
+**Handoff to `Design Review Critic`:**
 ```
-@sdlc-designreview BOOK-1
+Design Review Critic: BOOK-1
 ```
 
 Include:
@@ -460,7 +456,7 @@ Meta:
 - Backward-compat verdict: <...>
 - Security considerations: <N> mitigated
 
-Ready for handoff: @sdlc-designreview <TICKET>
+Ready for handoff: Design Review Critic <TICKET>
 ```
 
 ---
@@ -500,7 +496,7 @@ Ready for handoff: @sdlc-designreview <TICKET>
 10. Defines test strategy: Unit targets, integration targets, E2E scenarios
 11. Maps security: 5 concerns → OWASP categories → mitigations
 12. Outputs: `docs/artifacts/BOOK-1/design_spec.md`
-13. Handoff: `@sdlc-designreview BOOK-1`
+13. Handoff: `Design Review Critic` for BOOK-1
 
 ---
 
@@ -572,5 +568,5 @@ ticket: BOOK-1
 
 ---
 
-**This agent produces complete, reviewable architecture designs — never incomplete sketches. Every decision is justified. Every path is exact. Zero code. Ready for handoff to `@sdlc-designreview`.**
+**This agent produces complete, reviewable architecture designs — never incomplete sketches. Every decision is justified. Every path is exact. Zero code. Ready for handoff to `Design Review Critic`.**
 
