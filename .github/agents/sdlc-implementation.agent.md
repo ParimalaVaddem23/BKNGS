@@ -12,7 +12,7 @@ tools:
 user-invocable: true
 ---
 
-# SDLC Implementation Agent (Phase 6)
+# SDLC Implementation Agent (Phase 5)
 
 Executes the implementation plan, writes code, generates tests, and logs all changes on the feature branch.
 
@@ -123,7 +123,7 @@ Write `docs/artifacts/<TICKET>/impl_manifest.md` and commit it:
 
 ### 8. Hand off
 
-Do not open a PR or review your own work. Report completion and hand off to Phase 7.
+Do not open a PR or review your own work. Report completion and hand off to Phase 6.
 
 ## Constraints
 
@@ -139,10 +139,10 @@ Do not open a PR or review your own work. Report completion and hand off to Phas
 
 After implementation completes, the `@sdlc` orchestrator continues through:
 
-- Phase 7: Code Review (`@code-review`)
-- Phase 8: PR Creation (`/create-pr` prompt)
+- Phase 6: Code Review (`@code-review`)
+- Phase 7: PR Creation (`@pr-creation`)
 
-**Do not skip phases 7–8.**
+**Do not skip phases 6–7.**
 
 Resume: `@sdlc resume <TICKET>`
 
@@ -158,5 +158,5 @@ Implementation complete — docs/artifacts/<TICKET>/impl_manifest.md
 - Tests: baseline <x pass / y fail> → final <x pass / y fail>
 - Conditions resolved: <n>/<total>
 - Deviations: <none | list>
-- Next: Phase 7 — Code Review (@code-review)
+- Next: Phase 6 — Code Review (@code-review)
 ```

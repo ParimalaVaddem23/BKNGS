@@ -1,9 +1,9 @@
 ---
 name: pr-creation
 description: >
-  Raise the pull request (Phase 8) for a Jira ticket's feature branch after
+  Raise the pull request (Phase 7) for a Jira ticket's feature branch after
   `@code-review` approved (or reported no findings). Invoke as
-  `@pr-creation <TICKET>`  or via handoff from `@sdlc` (Phase 8). Stages all
+  `@pr-creation <TICKET>`  or via handoff from `@sdlc` (Phase 7). Stages all
   non-ignored changes, commits with a Conventional Commits message, pushes the
   branch and opens (or updates) the PR.
 tools: ['*']
