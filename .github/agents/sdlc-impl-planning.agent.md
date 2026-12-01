@@ -213,7 +213,7 @@ After implementation completes, the `@sdlc` orchestrator continues through:
 - Phase 6: Code Review (`@code-review`); findings loop to `@sdlc-review-fix`, then re-review
 - Phase 7: PR Creation (`@pr-creation`)
 
-**Do not skip phases 6–8.**
+**Do not skip phases 6–7.**
 
 Resume: `@sdlc resume <TICKET>`
 ````

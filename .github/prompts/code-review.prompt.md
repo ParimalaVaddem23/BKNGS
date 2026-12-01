@@ -22,6 +22,6 @@ Rules:
 Gate (mandatory): present the draft (counts, proposed verdict, Completeness check, findings, Fix Worklist preview) and wait for an explicit `approved`, `drop <id>` or `downgrade <id> <severity>`. Write `docs/artifacts/<TICKET>/code_review.md` only after approval.
 
 Routing after approval:
-- Findings and round below 3: tell me to run `/sdlc-review-fix`.
-- Findings and round 3 reached: escalate to a human, with no further automated fixes.
-- No findings: tell me to run `/pr-creation`.
+- Open Critical/Major findings and round below 3: tell me to run `/sdlc-review-fix`.
+- Open Critical/Major findings and round 3 reached: escalate to a human, with no further automated fixes.
+- No open Critical/Major findings (open Minors, if any, are deferred): tell me to run `/pr-creation`.

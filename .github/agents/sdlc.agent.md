@@ -71,7 +71,7 @@ On `resume`, read this file and continue from `current_phase`. If it is missing 
 | 3 | Design review | `Design Review Critic` | `problem_spec.md`, `design_spec.md` | `design_review.md` | Verdict recorded: `approve`, `approve_with_concerns` or `reject` |
 | 4 | Implementation planning | `sdlc-impl-planning` | `design_spec.md`, `design_review.md`, `problem_spec.md` | `implementation_plan.md`; feature branch `<TICKET>-<short-description>` with the plan committed | User replied `approved` to the draft plan; plan validated and committed |
 | 5 | Implementation | `sdlc-implementation` | `implementation_plan.md`, `design_review.md`, `design_spec.md`, `problem_spec.md` | Source and test changes on the feature branch (local commits); `impl_manifest.md` | Full suite and type-check show no regressions vs. baseline; manifest written |
-| 6 | Code review | `code-review`, loop with `sdlc-review-fix` | `impl_manifest.md`, `implementation_plan.md`, `design_spec.md`, `problem_spec.md`, the changed files | `code_review.md` (with `## Fix Worklist`); fixes plus a `## Review Fixes (Round N)` section in `impl_manifest.md` | Verdict `approve` (zero findings at any severity) |
+| 6 | Code review | `code-review`, loop with `sdlc-review-fix` | `impl_manifest.md`, `implementation_plan.md`, `design_spec.md`, `problem_spec.md`, the changed files | `code_review.md` (with `## Fix Worklist`); fixes plus a `## Review Fixes (Round N)` section in `impl_manifest.md` | Verdict `approve` (no open Critical or Major findings; open Minor findings may remain, listed as deferred) |
 | 7 | PR creation | `pr-creation` | `git diff`, `code_review.md`, test results | Commits pushed, pull request created or updated | PR link reported |
 
 After each phase, verify the "Produces" files exist and are non-empty before marking it `completed`. A missing artifact means the phase failed: retry once, then set status `blocked`.
@@ -83,7 +83,7 @@ After each phase, verify the "Produces" files exist and are non-empty before mar
 - **Phase 3:** The critic never edits specs and never runs commands. It writes only `design_review.md`. A `reject` verdict includes routing back to `sdlc-architecture`.
 - **Phase 4:** Halts by itself if an input artifact is missing or the verdict is `reject`. It asks for `approved` before writing the plan, then creates the branch and commits the plan.
 - **Phase 5:** Halts if not on the feature branch or if the verdict is `reject`. It commits locally and never pushes. Record deviations from the plan, if any, in `notes`.
-- **Phase 6:** `code-review` has a mandatory human gate before it writes `code_review.md`; relay it. Findings go to `sdlc-review-fix` and then back to `code-review`. There is no separate security-scan stage.
+- **Phase 6:** `code-review` has a mandatory human gate before it writes `code_review.md`; relay it. Open Critical or Major findings go to `sdlc-review-fix` and then back to `code-review`; the loop repeats only for those. Open Minor findings do not block the `approve` verdict and may be left as deferred for the PR. There is no separate security-scan stage.
 - **Phase 7:** Invoke with the ticket ID only. It checks preconditions itself (not on `main`/`master`/`develop`, no open Critical or Major findings, tests passed).
 
 ## Loops and Halts
@@ -91,7 +91,7 @@ After each phase, verify the "Produces" files exist and are non-empty before mar
 1. **Human prompts live inside the agents** (phases 1, 4, 6 and the staging confirmation in phase 7). Relay them verbatim and wait. Never approve on the user's behalf. Set `status: waiting_for_human` and `waiting_on` while a prompt is open. The orchestrator adds no gates of its own.
 2. **Design loop (3 -> 2 -> 3):** on `reject`, delegate back to `sdlc-architecture` with `design_review.md` as input, then re-run the critic. Increment `iterations.design`. Stop with status `escalated` when `iterations.design` reaches `max_design_iterations` (3) or `design_spec.md` contains `escalation_required: true`, and list the unresolved blocking issues. On `approve` or `approve_with_concerns`, continue to phase 4; the concerns travel to the planner in `design_review.md`, so mention them in your report.
 3. **Review loop (6):** while `code_review.md` has verdict `request_changes` and the review round is below `max_review_iterations` (3), invoke `sdlc-review-fix <TICKET>`, then `code-review <TICKET>` again. When `code-review` reaches round 3 with findings, it escalates to a human reviewer: set status `escalated`, do not call `sdlc-review-fix` again and do not start phase 7. Continue only on an explicit human decision, recorded under `## Human Approval` in `code_review.md`.
-4. **Phase 7 precondition:** start phase 7 only when phase 6 ended with verdict `approve`. Any Critical or Major finding still open blocks it.
+4. **Phase 7 precondition:** start phase 7 only when phase 6 ended with verdict `approve` (no open Critical or Major findings). Open Minor findings do not block Phase 7; `pr-creation` lists them as deferred in the PR description. This matches `pr-creation`'s own preconditions, which it also checks independently of the orchestrator.
 5. **Halts from agents:** an agent that halts (missing artifact, wrong branch, failed precondition) means `status: blocked`. Record its message in `blocked_reason` and stop. Do not work around it.
 
 ## How to Delegate

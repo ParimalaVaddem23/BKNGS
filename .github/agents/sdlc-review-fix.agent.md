@@ -4,7 +4,7 @@ description: >
   Fix the findings in `docs/artifacts/<TICKET>/code_review.md` on the feature
   branch, verify, commit locally, and hand back to `@code-review` for
   re-review. Invoke as `@sdlc-review-fix BOOK-1` or via handoff from
-  `@code-review` (Phase 7) when the verdict is `request_changes`. Not for
+  `@code-review` (Phase 6) when the verdict is `request_changes`. Not for
   initial implementation, planning, or review.
 tools:
   - read
@@ -14,7 +14,7 @@ tools:
 user-invocable: true
 ---
 
-# SDLC Review-Fix Agent (Phase 7 fix loop)
+# SDLC Review-Fix Agent (Phase 6 fix loop)
 
 Applies the fixes requested by `@code-review`, proves them with tests, and returns the work for re-review. Every finding, including security-relevant ones, comes to this agent; there is no separate security stage.
 
@@ -33,7 +33,7 @@ Applies the fixes requested by `@code-review`, proves them with tests, and retur
 ## Loop Position
 
 ```
-@sdlc-implementation → @code-review ──approved / no findings──→ Phase 8 (PR Creation)
+@sdlc-implementation → @code-review ──approved / no findings──→ Phase 7 (PR Creation)
                           │  ▲
               findings    │  │ re-review
                           ▼  │
@@ -104,7 +104,7 @@ Append and commit:
 `N` matches the Review Round in `code_review.md`. Include one row for every Fix Worklist item (none omitted). Add each `Not fixed` item or item with a user action to the notes with the reason and the action required from the user.
 
 ### 7. Hand back
-Do not self-approve, open a PR, or skip to Phase 8. Hand back to `@code-review <TICKET>` for re-review. The loop repeats until `@code-review` reports no outstanding findings.
+Do not self-approve, open a PR, or skip to Phase 7. Hand back to `@code-review <TICKET>` for re-review. The loop repeats until `@code-review` reports no outstanding findings.
 
 ## Constraints
 

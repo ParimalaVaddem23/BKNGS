@@ -33,7 +33,7 @@ Apply to all chats and agents in `.github/agents/`. An agent's own file wins on 
 - Never include secrets, access tokens, or private URLs in generated documentation.
 
 ## Approvals and limits
-- Phases 1, 4, 6 wait for an explicit `approved` before writing. Never approve for the user.
+- Phases 1, 4, 6 wait for an explicit `approved` before writing. Phase 7 (`@pr-creation`) waits for an explicit confirmation before staging, committing, and pushing. Never approve for the user.
 - Requirements clarification: max 3 rounds.
 - Design loop: max 3 iterations, then `escalation_required: true` in `design_spec.md`.
 - Review loop: `max_review_iterations` 3, then escalate to a human; no more `@sdlc-review-fix` without their decision.
