@@ -131,38 +131,38 @@ N/A — inline execution (≤8 files; 3 files total: 1 new error class, 1 modifi
 ## Non-Functional Hardening Tasks
 
 ### Controller / API Boundary
-- [ ] N/A — this is a test-automation repository validating a third-party API (`restful-booker`); there is no controller/API boundary owned by this codebase to harden.
+- [x] N/A — this is a test-automation repository validating a third-party API (`restful-booker`); there is no controller/API boundary owned by this codebase to harden.
 
 ### Service Layer
-- [ ] Every map lookup: explicit null handling — N/A, no map/dictionary lookups introduced by this ticket.
-- [ ] Every data-anomaly handler (merge, dedup): WARN-level log with context — N/A, no merge/dedup logic in this ticket.
-- [ ] Every nullable entity field read: null guard with descriptive exception — **Applies:** `parsedBody` is `unknown`/possibly `undefined`; Step 3's field-absence assertions must guard/narrow before reading nested keys (no unguarded property access on `parsedBody`).
+- [x] Every map lookup: explicit null handling — N/A, no map/dictionary lookups introduced by this ticket.
+- [x] Every data-anomaly handler (merge, dedup): WARN-level log with context — N/A, no merge/dedup logic in this ticket.
+- [x] Every nullable entity field read: null guard with descriptive exception — **Applies, done:** `BOOK-2.spec.ts` reads `bookingError.parsedBody` via `body?.[field]` optional chaining (guarded against `undefined`/non-object `parsedBody`) before each field-absence assertion.
 
 ### Data Access / Query Layer
-- [ ] Every non-trivial query: algorithm comment — N/A, no database/query layer; this ticket only issues one HTTP GET via Playwright's `APIRequestContext`.
-- [ ] Every filter/join on non-PK columns: inline comment noting required index — N/A, no database access.
-- [ ] GROUP BY on nullable: NOT NULL filter — N/A, no database access.
+- [x] Every non-trivial query: algorithm comment — N/A, no database/query layer; this ticket only issues one HTTP GET via Playwright's `APIRequestContext`.
+- [x] Every filter/join on non-PK columns: inline comment noting required index — N/A, no database access.
+- [x] GROUP BY on nullable: NOT NULL filter — N/A, no database access.
 
 ### Exception Handling
-- [ ] Every custom exception: verified in centralized error handler — N/A, no centralized error handler exists in this test-automation project; `BookingAPIError` is explicitly caught and asserted locally in `BOOK-2.spec.ts` by design (ADR-005).
-- [ ] Exception messages include the triggering value — **Applies:** `BookingAPIError`'s message includes the HTTP status code (`Failed to get booking. Status: ${status}`); `rawBody`/`parsedBody` carry the triggering response content.
+- [x] Every custom exception: verified in centralized error handler — N/A, no centralized error handler exists in this test-automation project; `BookingAPIError` is explicitly caught and asserted locally in `BOOK-2.spec.ts` by design (ADR-005).
+- [x] Exception messages include the triggering value — **Applies, done:** `BookingAPIError`'s message preserves `Failed to get booking. Status: ${status}` (includes the HTTP status code); `rawBody`/`parsedBody` carry the full triggering response content.
 
 ### Logging / Observability
-- [ ] No INFO+ logs emit raw emails / names / PII — **Applies, verified safe:** this ticket creates no booking data (no names/emails); test only asserts status/body-shape, no console logging of raw booking data introduced.
-- [ ] Every swallowed exception: WARN or ERROR with the original attached — N/A for this ticket (no swallowed exceptions introduced; `BOOK-1.spec.ts`'s existing cleanup `catch` already does this and is untouched).
+- [x] No INFO+ logs emit raw emails / names / PII — **Applies, verified safe:** this ticket creates no booking data (no names/emails); test only asserts status/body-shape, no console logging of raw booking data introduced.
+- [x] Every swallowed exception: WARN or ERROR with the original attached — N/A for this ticket (no swallowed exceptions introduced; `BOOK-1.spec.ts`'s existing cleanup `catch` already does this and is untouched).
 
 ### API Contract Documentation
-- [ ] design_spec API contracts reflected in API docs (Swagger / OpenAPI) — N/A, this repo does not own/publish API documentation for the third-party `restful-booker` API; the request/response contract is documented in `design_spec.md` §6 only.
-- [ ] Case-sensitivity / casing contract documented — N/A, no casing-sensitive fields introduced (numeric ID path param only).
+- [x] design_spec API contracts reflected in API docs (Swagger / OpenAPI) — N/A, this repo does not own/publish API documentation for the third-party `restful-booker` API; the request/response contract is documented in `design_spec.md` §6 only.
+- [x] Case-sensitivity / casing contract documented — N/A, no casing-sensitive fields introduced (numeric ID path param only).
 
 ## Post-Implementation Checklist
 
-- [ ] All tests pass (no regressions from baseline): `npx playwright test`
-- [ ] `BOOK-1.spec.ts` regression explicitly re-verified passing (hard gate per design_review)
-- [ ] `impl_manifest.md` written with accurate file lists
-- [ ] Health-check endpoints verified (if applicable) — N/A, no health-check endpoints in this project
-- [ ] All Non-Functional Hardening Tasks completed or marked N/A with one-line justification (see above)
-- [ ] Observed restful-booker 404 body shape and current max booking ID documented in code comments (Design Review Conditions #2, and FLAG-002 closure)
+- [x] All tests pass (no regressions from baseline): `npx playwright test` — baseline 1 passed, final 2 passed
+- [x] `BOOK-1.spec.ts` regression explicitly re-verified passing (hard gate per design_review)
+- [x] `impl_manifest.md` written with accurate file lists
+- [x] Health-check endpoints verified (if applicable) — N/A, no health-check endpoints in this project
+- [x] All Non-Functional Hardening Tasks completed or marked N/A with one-line justification (see above)
+- [x] Observed restful-booker 404 body shape and current max booking ID documented in code comments (Design Review Conditions #2, and FLAG-002 closure) — max bookingid observed 3614 (of 2497 bookings); 404 body observed as plain-text `"Not Found"` (non-JSON)
 
 ## Pipeline Continuation
 
