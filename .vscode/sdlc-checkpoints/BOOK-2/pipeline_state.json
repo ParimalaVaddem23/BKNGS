@@ -3,8 +3,8 @@
   "mode": "gated",
   "branch": "BOOK-2-retrieve-nonexistent-booking-id",
   "current_phase": 7,
-  "status": "running",
-  "waiting_on": null,
+  "status": "waiting_for_human",
+  "waiting_on": "pr-creation staging confirmation for BOOK-2 (approve PR as-is, leaving out unrelated .github/agents/pr-creation.agent.md edit, or include it as a separate chore commit)",
   "blocked_reason": null,
   "iterations": {
     "design": 0,
@@ -92,5 +92,5 @@
     }
   ],
   "pr": { "title": null, "url": null },
-  "updated_at": "2026-12-01T10:05:25+05:30"
+  "updated_at": "2026-12-01T11:22:20+05:30"
 }
