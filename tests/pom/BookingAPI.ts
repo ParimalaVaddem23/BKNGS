@@ -8,6 +8,7 @@ import {
   DeleteBookingResponse,
   PartialBookingInfo
 } from '../interfaces/types';
+import { BookingAPIError } from './errors';
 
 export class BookingAPI {
   constructor(
@@ -41,7 +42,19 @@ export class BookingAPI {
     const response = await this.apiRequest.get(`/booking/${bookingId}`);
 
     if (response.status() !== 200) {
-      throw new Error(`Failed to get booking. Status: ${response.status()}`);
+      const rawBody = await response.text();
+      let parsedBody: unknown;
+      try {
+        parsedBody = JSON.parse(rawBody);
+      } catch {
+        parsedBody = undefined;
+      }
+      throw new BookingAPIError(
+        `Failed to get booking. Status: ${response.status()}`,
+        response.status(),
+        rawBody,
+        parsedBody
+      );
     }
 
     return response.json() as Promise<GetBookingResponse>;
