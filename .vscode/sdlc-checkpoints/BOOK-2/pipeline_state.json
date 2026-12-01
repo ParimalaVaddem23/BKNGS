@@ -1,0 +1,96 @@
+{
+  "ticket": "BOOK-2",
+  "mode": "gated",
+  "branch": "BOOK-2-retrieve-nonexistent-booking-id",
+  "current_phase": 7,
+  "status": "running",
+  "waiting_on": null,
+  "blocked_reason": null,
+  "iterations": {
+    "design": 0,
+    "max_design_iterations": 3,
+    "review_round": 1,
+    "max_review_iterations": 3
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Requirements",
+      "agent": "sdlc-requirements",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/requirements.md", "docs/artifacts/BOOK-2/problem_spec.md"],
+      "result": "approved",
+      "notes": "1 of 3 clarification rounds used; target confirmed as restful-booker API GET /booking/{id}, cross-referenced BOOK-1 conventions",
+      "started_at": "2026-12-01T10:05:25+05:30",
+      "completed_at": "2026-12-01T10:26:00+05:30"
+    },
+    {
+      "phase": 2,
+      "name": "Architecture",
+      "agent": "sdlc-architecture",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/design_spec.md"],
+      "result": "design_complete",
+      "notes": "6 components (3 NO_CHANGE, 1 ENHANCE, 2 NEW), 5 ADRs, non-breaking verdict, 2 non-blocking flags (FLAG-001, FLAG-002)",
+      "started_at": "2026-12-01T10:27:00+05:30",
+      "completed_at": "2026-12-01T10:30:00+05:30"
+    },
+    {
+      "phase": 3,
+      "name": "Design review",
+      "agent": "Design Review Critic",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/design_review.md"],
+      "result": "approve_with_concerns",
+      "notes": "Score 84/100, 0 critical/blocking findings. Concerns: sentinel ID fragility on shared public demo API, no flakiness/retry strategy for live 3rd-party dependency, Meta section missing codebase_analyzed flag. All addressable during implementation without another design iteration.",
+      "started_at": "2026-12-01T10:30:30+05:30",
+      "completed_at": "2026-12-01T10:33:00+05:30"
+    },
+    {
+      "phase": 4,
+      "name": "Implementation planning",
+      "agent": "sdlc-impl-planning",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/implementation_plan.md"],
+      "result": "approved",
+      "notes": "Branch BOOK-2-retrieve-nonexistent-booking-id created, plan committed (3 files: 2 new, 1 modify; inline execution). Hard regression gate: BOOK-1.spec.ts must pass after Step 2.",
+      "started_at": "2026-12-01T10:33:30+05:30",
+      "completed_at": "2026-12-01T10:40:00+05:30"
+    },
+    {
+      "phase": 5,
+      "name": "Implementation",
+      "agent": "sdlc-implementation",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/impl_manifest.md", "tests/pom/errors.ts", "tests/BOOK-2.spec.ts", "tests/pom/BookingAPI.ts"],
+      "result": "no_regressions",
+      "notes": "Baseline 1 pass/0 fail -> final 2 pass/0 fail. BOOK-1.spec.ts hard regression gate re-verified passing. 6 commits on branch. No deviations from plan.",
+      "started_at": "2026-12-01T10:40:30+05:30",
+      "completed_at": "2026-12-01T10:48:00+05:30"
+    },
+    {
+      "phase": 6,
+      "name": "Code review",
+      "agent": "code-review",
+      "status": "completed",
+      "artifacts": ["docs/artifacts/BOOK-2/code_review.md"],
+      "result": "approve",
+      "notes": "Round 1. 0 Critical/0 Major/0 Minor findings. Verified live: BOOK-1+BOOK-2 tests pass, curl confirmed 404 behavior matches manifest. No sdlc-review-fix handoff needed.",
+      "started_at": "2026-12-01T10:48:30+05:30",
+      "completed_at": "2026-12-01T10:54:00+05:30"
+    },
+    {
+      "phase": 7,
+      "name": "PR creation",
+      "agent": "pr-creation",
+      "status": "in_progress",
+      "artifacts": [],
+      "result": null,
+      "notes": null,
+      "started_at": "2026-12-01T10:54:30+05:30",
+      "completed_at": null
+    }
+  ],
+  "pr": { "title": null, "url": null },
+  "updated_at": "2026-12-01T10:05:25+05:30"
+}
