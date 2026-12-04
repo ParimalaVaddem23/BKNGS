@@ -3,8 +3,8 @@
   "mode": "gated",
   "branch": "BOOK-2-retrieve-nonexistent-booking-id",
   "current_phase": 7,
-  "status": "waiting_for_human",
-  "waiting_on": "pr-creation staging confirmation for BOOK-2 (approve PR as-is, leaving out unrelated .github/agents/pr-creation.agent.md edit, or include it as a separate chore commit)",
+  "status": "done",
+  "waiting_on": null,
   "blocked_reason": null,
   "iterations": {
     "design": 0,
@@ -83,14 +83,14 @@
       "phase": 7,
       "name": "PR creation",
       "agent": "pr-creation",
-      "status": "in_progress",
+      "status": "completed",
       "artifacts": [],
-      "result": null,
-      "notes": null,
+      "result": "pr_opened",
+      "notes": "Blocked for a time by an EMU (Enterprise Managed User) policy restriction on the GitHub Copilot MCP server's create_pull_request write-confirmation flow (403 as an enterprise managed user you cannot access this content). Resolved by authenticating gh CLI directly (gh auth login, browser/SSO device flow) and creating the PR via gh pr create, bypassing the blocked MCP flow. Unrelated uncommitted change to .github/agents/pr-creation.agent.md was left unstaged/out of the PR per user decision.",
       "started_at": "2026-12-01T10:54:30+05:30",
-      "completed_at": null
+      "completed_at": "2026-12-01T12:17:00+05:30"
     }
   ],
-  "pr": { "title": null, "url": null },
-  "updated_at": "2026-12-01T11:22:20+05:30"
+  "pr": { "title": "test(booking): add 404 handling for non-existent booking ID [BOOK-2]", "url": "https://github.com/ParimalaVaddem23/BKNGS/pull/4" },
+  "updated_at": "2026-12-01T12:17:00+05:30"
 }
